@@ -1,0 +1,771 @@
+:root { 
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 70px;
+}
+
+body { 
+    background: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 56px; 
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Navbar Styles */
+.navbar-brand img {
+    width: 32px;
+    height: 32px;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Sidebar Styles */
+.sidebar {
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    width: var(--sidebar-width);
+    min-height: calc(100vh - 56px);
+    position: fixed;
+    top: 56px;
+    left: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    padding: 1rem 0;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    color: #333;
+    padding: 0.75rem 1.5rem;
+    margin: 0.25rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed .nav-link span {
+    display: none;
+}
+
+.sidebar.collapsed .nav-link i {
+    margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    min-height: calc(100vh - 56px);
+    background: #f8fafc;
+}
+
+.main-content.expanded {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Stats Cards */
+.stat-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+.stat-card i {
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+/* Quick Actions */
+.quick-action-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    background: white;
+    cursor: pointer;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: inherit;
+}
+
+.action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Chart Styles */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.filter-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.export-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+}
+
+.export-btn:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    color: white;
+}
+
+.chart-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.chart-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.small-chart {
+    height: 200px;
+}
+
+/* Reports Specific Styles */
+.stats-badge {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Item Cards */
+.item-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    overflow: hidden;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item-card .card-body {
+    padding: 1.5rem;
+    position: relative;
+}
+
+.item-type-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    z-index: 1;
+}
+
+.item-meta {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.item-meta i {
+    width: 16px;
+    margin-right: 0.5rem;
+}
+
+.item-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.5rem;
+}
+
+/* Image Styles */
+.item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.item-image:hover { 
+    transform: scale(1.05); 
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.image-count-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    z-index: 1;
+}
+
+.carousel-item img { 
+    max-height: 500px; 
+    object-fit: contain; 
+    border-radius: 8px; 
+    width: 100%;
+}
+
+/* Report Button Styles */
+.report-btn {
+    transition: all 0.3s ease;
+}
+
+.report-btn:hover {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.report-count-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.7rem;
+    z-index: 1;
+}
+
+.reported-badge {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    z-index: 1;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+}
+
+/* Modal Styling */
+.contact-info-modal .swal2-popup {
+    border-radius: 1rem;
+}
+
+/* Carousel Styling */
+.carousel-control-prev, 
+.carousel-control-next {
+    background-color: rgba(0,0,0,0.3);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-control-prev:hover, 
+.carousel-control-next:hover {
+    opacity: 1;
+}
+
+/* Recent Activity Cards */
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    border-radius: 1rem 1rem 0 0 !important;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 0;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Badge Styles */
+.badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+}
+
+/* Backdrop for mobile sidebar */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 56px);
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.sidebar-backdrop.show {
+    display: block;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    .navbar-brand span {
+        font-size: 1rem;
+    }
+    
+    .navbar-toggler {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .btn-outline-light {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .dropdown-toggle {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .dropdown-toggle img {
+        width: 24px;
+        height: 24px;
+        margin-right: 0.25rem;
+    }
+    
+    .navbar > .container-fluid {
+        flex-wrap: nowrap;
+    }
+    
+    /* Sidebar Mobile */
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 1rem;
+    }
+    
+    /* Content Mobile */
+    .stat-card .card-body {
+        padding: 1rem;
+    }
+    
+    .action-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    
+    /* Chart Mobile Adjustments */
+    .chart-container {
+        height: 250px;
+    }
+    
+    .filter-card {
+        padding: 1rem;
+    }
+    
+    /* Reports Mobile Adjustments */
+    .item-card .card-body {
+        padding: 1rem;
+    }
+    
+    .filter-card .row > div {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Improve mobile table readability */
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.5rem;
+    }
+    
+    /* Stack buttons vertically on mobile */
+    .btn-group-vertical {
+        width: 100%;
+    }
+    
+    .btn-group-vertical .btn {
+        margin-bottom: 0.25rem;
+    }
+    
+    /* Better mobile spacing */
+    .row.g-3 {
+        gap: 1rem !important;
+    }
+    
+    /* Adjust card headers for mobile */
+    .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    /* Adjust recent activity columns for mobile */
+    .col-lg-6 {
+        width: 100%;
+    }
+    
+    /* Stack header elements on mobile */
+    .d-flex.justify-content-between.align-items-center {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start !important;
+    }
+    
+    .d-flex.justify-content-between.align-items-center .btn {
+        align-self: stretch;
+    }
+    
+    /* Improve filter layout on mobile */
+    .row.g-3.align-items-end {
+        gap: 1rem;
+    }
+    
+    .row.g-3.align-items-end > div {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-content {
+        padding: 0.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h4 {
+        font-size: 1.25rem;
+    }
+    
+    .stat-card i {
+        font-size: 1.5rem;
+    }
+    
+    /* Chart Mobile Adjustments */
+    .chart-container {
+        height: 200px;
+    }
+    
+    /* Reports Mobile Adjustments */
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+    }
+    
+    /* Stack buttons vertically on very small screens */
+    .btn-group-vertical {
+        width: 100%;
+    }
+    
+    .btn-group-vertical .btn {
+        margin-bottom: 0.25rem;
+    }
+    
+    /* Adjust quick action cards for smaller screens */
+    .quick-action-card .card-body {
+        padding: 0.75rem;
+    }
+    
+    /* Better mobile grid for stats */
+    .row.g-3 > [class*="col-"] {
+        margin-bottom: 0.75rem;
+    }
+    
+    /* Adjust text sizes for mobile */
+    .card-title {
+        font-size: 0.9rem;
+    }
+    
+    .text-muted {
+        font-size: 0.8rem;
+    }
+    
+    /* Better button sizing */
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.775rem;
+    }
+    
+    /* Adjust quick action grid for mobile */
+    .col-md-4.col-6 {
+        width: 50%;
+    }
+    
+    /* Navbar adjustments for very small screens */
+    .dropdown-toggle span {
+        display: none !important;
+    }
+    
+    .dropdown-toggle::after {
+        margin-left: 0;
+    }
+    
+    /* Stack header elements on mobile */
+    .d-flex.justify-content-between.align-items-center {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .d-flex.gap-2 {
+        flex-wrap: wrap;
+    }
+    
+    /* View toggle buttons stack on mobile */
+    .btn-group {
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        flex: 1;
+    }
+    
+    .navbar-brand span {
+        font-size: 0.9rem;
+    }
+    
+    /* Stack filter inputs */
+    .filter-card .row > [class*="col-"] {
+        margin-bottom: 1rem;
+    }
+    
+    .filter-card .row > [class*="col-"]:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .main-content {
+        padding: 0.5rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+    }
+    
+    /* Single column layout for very small screens */
+    .col-6, .col-md-3, .col-md-4, .col-lg-6, .col-lg-8 {
+        width: 100% !important;
+    }
+    
+    /* Adjust action icons for very small screens */
+    .action-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    /* Chart adjustments for very small screens */
+    .chart-container {
+        height: 180px;
+    }
+    
+    /* Smaller stat cards */
+    .stat-card .card-body {
+        padding: 0.75rem;
+    }
+    
+    /* Better spacing for list items */
+    .list-group-item {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    /* Single column for quick actions on very small screens */
+    .col-md-4.col-6 {
+        width: 100%;
+    }
+    
+    /* Navbar brand adjustments */
+    .navbar-brand span {
+        display: none;
+    }
+    
+    .navbar-brand {
+        margin-right: 0;
+    }
+}
+
+/* Ensure content doesn't get hidden behind fixed navbar */
+.main-content {
+    margin-top: 0;
+}
+
+/* Fix for button groups in recent activity */
+.btn-group.btn-group-sm {
+    flex-wrap: nowrap;
+}
+
+.btn-group.btn-group-sm .btn {
+    white-space: nowrap;
+}
+
+/* Additional utility classes */
+.text-white-50 {
+    opacity: 0.8;
+}
+
+/* Ensure proper z-index stacking */
+.navbar {
+    z-index: 1030;
+}
+
+.sidebar {
+    z-index: 1020;
+}
+
+.sidebar-backdrop {
+    z-index: 1010;
+}
+
+/* Mobile-specific chart adjustments */
+@media (max-width: 768px) {
+    .chart-legend {
+        font-size: 0.75rem;
+    }
+    
+    .chart-tooltip {
+        font-size: 0.8rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    .filter-card,
+    .btn-group,
+    .dataTables_length,
+    .dataTables_filter,
+    .dt-buttons {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    
+    .card {
+        border: 1px solid #dee2e6 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .table {
+        color: #e2e8f0;
+    }
+    
+    .table th {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}

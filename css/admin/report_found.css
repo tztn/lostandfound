@@ -1,0 +1,571 @@
+:root { 
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 70px;
+}
+
+body { 
+    background: #f8fafc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 56px; 
+}
+
+.navbar-brand img {
+    width: 32px;
+    height: 32px;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand span {
+        font-size: 1rem;
+    }
+    
+    .navbar-toggler {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .btn-outline-light {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .dropdown-toggle {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .dropdown-toggle img {
+        width: 24px;
+        height: 24px;
+        margin-right: 0.25rem;
+    }
+    
+    .navbar > .container-fluid {
+        flex-wrap: nowrap;
+    }
+    
+    .navbar-nav {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand span {
+        font-size: 0.9rem;
+    }
+    
+    .navbar-toggler {
+        margin-right: 0.5rem;
+    }
+    
+    .dropdown-toggle span {
+        display: none !important;
+    }
+    
+    .dropdown-toggle::after {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar-brand span {
+        display: none;
+    }
+    
+    .navbar-brand {
+        margin-right: 0;
+    }
+}
+
+.sidebar {
+    background: #fff;
+    border-right: 1px solid #e0e0e0;
+    width: var(--sidebar-width);
+    min-height: calc(100vh - 56px);
+    position: fixed;
+    top: 56px;
+    left: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    color: #333;
+    padding: 0.75rem 1.5rem;
+    margin: 0.25rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 0.75rem;
+}
+
+.sidebar.collapsed .nav-link span {
+    display: none;
+}
+
+.sidebar.collapsed .nav-link i {
+    margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    transition: margin-left 0.3s ease;
+    min-height: calc(100vh - 56px);
+}
+
+.main-content.expanded {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Form Styles */
+.report-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.form-section {
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e9ecef;
+}
+
+/* Dropzone Styles */
+.dropzone {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dropzone:hover {
+    border-color: #28a745;
+    background: #e9ecef;
+}
+
+.dropzone .dz-message {
+    margin: 2em 0;
+    color: #6c757d;
+}
+
+.dropzone .dz-preview {
+    margin: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dropzone .dz-image img {
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.dropzone .dz-preview:hover .dz-image img {
+    transform: scale(1.05);
+}
+
+.dropzone .dz-details, 
+.dropzone .dz-progress, 
+.dropzone .dz-error-message {
+    display: none;
+}
+
+/* Image Preview and Thumbnails */
+.uploaded-images-container {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.image-thumbnail {
+    position: relative;
+    display: inline-block;
+    margin: 5px;
+    transition: transform 0.2s ease;
+}
+
+.image-thumbnail:hover {
+    transform: translateY(-2px);
+}
+
+.image-thumbnail img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.image-thumbnail img:hover {
+    border-color: #28a745;
+}
+
+.remove-image {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    border: 2px solid white;
+    transition: all 0.2s ease;
+}
+
+.remove-image:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Carousel Styles */
+.carousel-item img {
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.carousel-control-prev, 
+.carousel-control-next {
+    background-color: rgba(0,0,0,0.3);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-control-prev:hover, 
+.carousel-control-next:hover {
+    opacity: 1;
+}
+
+/* Summernote Editor Styles */
+.note-editor {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #dee2e6 !important;
+}
+
+.note-editor .note-toolbar {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem;
+}
+
+.note-editor .note-btn {
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #495057;
+}
+
+.note-editor .note-btn:hover {
+    background: #e9ecef;
+}
+
+.note-editor .note-editable {
+    min-height: 200px;
+    padding: 1rem;
+    background: white;
+}
+
+.note-editor .note-statusbar {
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Other Input Fields */
+.other-input {
+    display: none;
+    margin-top: 10px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Validation Styles */
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.is-valid {
+    border-color: #28a745 !important;
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #dc3545;
+}
+
+/* Loading States */
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-success {
+    background: #d1eddd;
+    color: #0f5132;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 1rem;
+    }
+    
+    .form-section {
+        padding: 1rem;
+    }
+    
+    /* Improve form spacing on mobile */
+    .row.g-3 > [class*="col-"] {
+        margin-bottom: 1rem;
+    }
+    
+    /* Dropzone mobile adjustments */
+    .dropzone {
+        padding: 15px;
+    }
+    
+    .dropzone .dz-message {
+        margin: 1em 0;
+    }
+    
+    .uploaded-images-container {
+        justify-content: center;
+    }
+    
+    /* Summernote mobile adjustments */
+    .note-editor .note-toolbar {
+        padding: 0.25rem;
+    }
+    
+    .note-editor .note-btn-group {
+        margin-bottom: 0.25rem;
+    }
+    
+    /* Carousel mobile adjustments */
+    .carousel-item img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-content {
+        padding: 0.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .form-section {
+        padding: 0.75rem;
+    }
+    
+    /* Stack buttons vertically on very small screens */
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .d-flex.justify-content-between .btn {
+        width: 100%;
+        margin: 0;
+    }
+    
+    /* Image thumbnails on mobile */
+    .image-thumbnail img {
+        width: 80px;
+        height: 80px;
+    }
+    
+    /* Dropzone message on mobile */
+    .dropzone .dz-message h5 {
+        font-size: 1rem;
+    }
+    
+    .dropzone .dz-message .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Dark mode support for form elements */
+@media (prefers-color-scheme: dark) {
+    .form-section {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .section-title {
+        color: #e2e8f0;
+        border-bottom-color: #4a5568;
+    }
+    
+    .dropzone {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+    
+    .dropzone:hover {
+        background: #4a5568;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn,
+    .dropzone,
+    .remove-image,
+    .alert {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .report-card {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+    
+    .form-section {
+        background: white !important;
+        border: 1px solid #dee2e6 !important;
+    }
+}
+
+/* Accessibility Improvements */
+.dropzone:focus {
+    outline: 2px solid #28a745;
+    outline-offset: 2px;
+}
+
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+    
+    .dropzone {
+        border: 3px dashed #000;
+    }
+    
+    .image-thumbnail img {
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .main-content,
+    .dropzone,
+    .image-thumbnail,
+    .remove-image,
+    .other-input,
+    .carousel-control-prev,
+    .carousel-control-next {
+        transition: none;
+    }
+    
+    .dropzone .dz-preview:hover .dz-image img {
+        transform: none;
+    }
+}
